@@ -1,0 +1,48 @@
+graph TB
+    %% Users and Profiles
+    Users[Users<br/>id: UUID<br/>email, password, etc.]
+    Profiles[Profiles<br/>id: int<br/>user_id: UUID<br/>nickname, avatar_url]
+    
+    %% Content
+    Posts[Posts<br/>id: int<br/>author_id: UUID<br/>text, media_path<br/>original_post_id]
+    Comments[Comments<br/>id: int<br/>post_id: int<br/>author_id: UUID<br/>text, parent_comment_id]
+    Likes[Likes<br/>id: int<br/>user_id: UUID<br/>post_id: int]
+    Reports[Reports<br/>id: int<br/>reporter_id: UUID<br/>post_id: int<br/>reason, status]
+    
+    %% Messaging
+    Chats[Chats<br/>id: int]
+    ChatMembers[ChatMembers<br/>id: int<br/>chat_id: int<br/>user_id: UUID]
+    Messages[Messages<br/>id: int<br/>chat_id: int<br/>sender_id: UUID<br/>text]
+    
+    %% Social Graph
+    FriendRequests[FriendRequests<br/>id: int<br/>from_user_id: UUID<br/>to_user_id: UUID<br/>status]
+    Friendships[Friendships<br/>id: int<br/>user1_id: UUID<br/>user2_id: UUID]
+
+    %% Relationships
+    Users --> Profiles
+    Users --> Posts
+    Users --> Comments
+    Users --> Likes
+    Users --> Reports
+    Users --> ChatMembers
+    Users --> Messages
+    Users --> FriendRequests
+    Users --> Friendships
+    
+    Posts --> Comments
+    Posts --> Likes
+    Posts --> Reports
+    
+    Chats --> ChatMembers
+    Chats --> Messages
+    
+    %% Styling
+    classDef userTable fill:#e1f5fe
+    classDef contentTable fill:#f3e5f5
+    classDef messagingTable fill:#e8f5e8
+    classDef socialTable fill:#fff3e0
+    
+    class Users,Profiles userTable
+    class Posts,Comments,Likes,Reports contentTable
+    class Chats,ChatMembers,Messages messagingTable
+    class FriendRequests,Friendships socialTable

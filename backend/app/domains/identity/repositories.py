@@ -1,0 +1,9 @@
+from __future__ import annotations
+import uuid
+from typing import Protocol, Sequence
+from app.domains.identity.types import ProfileDTO
+
+class ProfileRepository(Protocol):
+    async def get_by_user_id(self, user_id: uuid.UUID) -> ProfileDTO | None: ...
+    async def update_nickname(self, user_id: uuid.UUID, nickname: str) -> ProfileDTO: ...
+    async def update_avatar(self, user_id: uuid.UUID, avatar_url: str | None) -> ProfileDTO: ...
